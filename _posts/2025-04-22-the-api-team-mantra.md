@@ -62,7 +62,7 @@ undefined, obsolete, or misleading terms that raise more questions than answers:
            Create a new laminar indication in the layers V12 API.
 ```
 
-Don't. Do. This.
+**Do. Not. Do. This.**
 
 (Yes, this is an excerpt from a vendor's production API.)
 
@@ -91,7 +91,7 @@ your API becomes a problem for them.
   1. The most common "hall of shame" for APIs (as I shared in [My Favorite API Memes]({{'/2023/03/25/my-favorite-api-memes'|relative_url}})
 ) is not using correct 4XX and 5XX HTTP response codes and their semantics, but instead returning a 200 OK HTTP response code with `{ "error": true, ... }` or `{ "success": false, ... }`
   1. A related problem is not using the correct 2xx response codes. If your POST creates a new resource, return 201, not 204. If your operation only has side effects but does not return any data, use a 204, not a 200.
-  1. Other examples are violating the uniform interface constraint of RESTful APIs - i.e. misusing the HTTP methods `GET`, `PUT`, `POST`, `PATCH`, `DELETE`; or a `GET` operation not being idempotent and safe (I once saw an API which used a `GET` operation to shut down a server! **Do. Not. Do. This.** _Run, don't walk, away from such APIs.`) There was a lot of thought put into the design of the HTTP protocol, and the protocol ecosystem (libraries, proxies, gateways, and other intermediaries, etc), works well only if the protocol is followed. Ignorance or hubris says "I know better&hellip;.".
+  1. Other examples are violating the uniform interface constraint of RESTful APIs - i.e. misusing the HTTP methods `GET`, `PUT`, `POST`, `PATCH`, `DELETE`; or a `GET` operation not being idempotent and safe (I once saw an API which used a `GET` operation to shut down a server! **Do. Not. Do. This.** _Run, don't walk, away from such APIs._) There was a lot of thought put into the design of the HTTP protocol, and the protocol ecosystem (libraries, proxies, gateways, and other intermediaries, etc), works well only if the protocol is followed. Ignorance or hubris says "I know better&hellip;.".
   1. Not using the standard HTTP headers can be a problem. When a POST operation creates a new resource, return the new resource's URL in the standard Location [response header](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2). If a resource is not ready, the GET operation should return the standard [HTTP Retry-After response header](https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after).
   1. Always use date-time values in [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339) `date-time` format in UTC ("Zulu") time done. Let clients map these to the user's time zone or date/time format. The [5 laws of API dates and times](https://apiux.com/2013/03/20/5-laws-api-dates-and-times/) by [Jason Harmon](https://www.linkedin.com/in/jasonhnaustin/) is an oldie but a goodie&hellip;
 1. An API that tries to avoid or minimize good use of JSON Schema is a problem. If you are defining an API, you owe it to your consumers to use JSON Schema well. This includes well-named schemas and properties, but also appropriate use of JSON Schema constraints and annotations as declarations of what data is valid in a request, and what data to expect in responses.

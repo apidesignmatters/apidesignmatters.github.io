@@ -154,4 +154,10 @@ Thus, I declare _Biesack's Standards Standard_:
 >
 > ![XKCD 927 commic](https://imgs.xkcd.com/comics/standards.png)
 
+RFC2119 does not answer _all_ of my questions about authoring standards
+(not even the most important ones), but it is a good start for helping
+standards consistently use termninology to document requirements and
+their semantics. Look for the RFC2119 language wherever fine
+standards are published.
+
 {% include discuss.md %}

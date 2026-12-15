@@ -136,6 +136,22 @@ RFC 2119 does state
 but even there, the RFC uses "should" not "SHOULD", so we should
 not read too much into "should"...
 
+Here is a short exceprt from the Problem Details (`application/problem+json`)
+[RFC 9457](https://www.rfc-editor.org/info/rfc9457/) specification
+using the MUST, MAY, and SHOULD key words:
+
+> New problem type definitions MUST document:
+
+> 1. a type URI (typically, with the "http" or "https" scheme)<br>
+> 2. a title that appropriately describes it (think short)<br>
+> 3. the HTTP status code for it to be used with<br>
+>
+> Problem type definitions MAY specify the use of the Retry-After response header (\[[HTTP](https://www.rfc-editor.org/info/rfc9457/#RFC9110)\], [Section 10.2.3](https://www.rfc-editor.org/info/rfc9110/#section-10.2.3)) in appropriate circumstances.
+>
+> A problem type URI SHOULD resolve to HTML
+\[[HTML5](https://www.rfc-editor.org/info/rfc9457/#HTML5)\]
+documentation that explains how to resolve the problem.
+
 And just so I can finally reference an XKCD comic,
 please note that ISO has it's own variant,
 [](https://www.iso.org/sites/directives/current/part2/index.xhtml)

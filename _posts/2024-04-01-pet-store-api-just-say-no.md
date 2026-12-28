@@ -47,12 +47,12 @@ and its source [README.md](https://github.com/bump-sh-examples/train-travel-api/
 > taking advantage of any of the new features.
 
 (Interesting that the Train Travel API authors also used "plague" in the
-> same sentence as "Pet Store" :-)
+same sentence as "Pet Store" :-)
 
 Not long after, the Redocly folks introduced another contender to knock
-> Pet Store off the King of it's Mountain position; see
-> [Meet the Museum OpenAPI](https://redocly.com/blog/museum-api-introduction/)
-> description:
+Pet Store off the King of it's Mountain position; see
+[Meet the Museum OpenAPI](https://redocly.com/blog/museum-api-introduction/)
+description:
 
 > The Museum API was created with OpenAPI learners in mind. The fun,
 > light-hearted examples are designed to mirror real-world API use cases
@@ -61,7 +61,7 @@ Not long after, the Redocly folks introduced another contender to knock
 > resource for learning about OpenAPI and its role in delivering
 > exceptional API experiences.
 
-I welcome these contributions, an laud the authors for offering to share their knowledge in order to increase adoption of better/modern OpenAPI design practices! I am also glad both are offered as Open Source software, with public repositories on GitHub through which you can contribute and improve/evolve these API definitions.
+I welcome these contributions, and laud the authors for offering to share their knowledge in order to increase adoption of better/modern OpenAPI design practices! I am also glad both are offered as Open Source software, with public repositories on GitHub through which you can contribute and improve/evolve these API definitions.
 
 * [https://github.com/bump-sh-examples/train-travel-api](https://github.com/bump-sh-examples/train-travel-api)
 
@@ -82,17 +82,20 @@ In the context of API Design Matters and what I've previously written here, I su
   [I recommend revising the Museum OpenAPI example](https://github.com/Redocly/museum-openapi-example/issues/9)
   to use a more secure security scheme, such as `oauth2` with
   `authorizationCode` flow, or `openIdConnect`, and define more specific
-  scopes for the operations. (See more information in Understanding the
-  Language of API Security in API Design Matters.
+  scopes for the operations. (See more information in
+  [Understanding the Language of API Security]({{'/2023/11/06/understanding-the-language-of-api-security|relative_url}}) in API Design Matters.
 * The Museum API also mixes operations meant for museum visitors and
-  other operations meant for museum administration (creating special
+  other operations meant for museum administration (such as creating special
   events). I think those different capabilities should be split into
   separate APIs, based on domain contexts and who will use the APIs.
   I.e. a client app aimed at museum visitors should not have API access
   to museum administration operations. As coded, the API implies anyone
   with valid userid/password can create or delete special programs.
 
-The Train Travel API uses the oauth2 security scheme with read and write scopes for different operations. That's definitely an improvement. It also embraces lots of standards, such as `application/problem+json` for error responses (as I advocate in [Your API Has Problems. Deal With It.]({{'/2023/03/26/your-api-has-problems.-deal-with-it'|relative_url}})
+The Train Travel API uses the `oauth2` security scheme with read and write scopes for different operations. 
+That's definitely an improvement. 
+It also embraces lots of standards, such as `application/problem+json` for error responses
+(as I advocate in [Your API Has Problems. Deal With It.]({{'/2023/03/26/your-api-has-problems.-deal-with-it'|relative_url}})
 ) and ISO country codes, ISO currency codes, and IANA time zone names.
 However, defining an API that accepts credit cards or connects bank
 accounts for payments introduces compliance concerns - processing full

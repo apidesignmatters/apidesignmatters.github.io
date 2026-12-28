@@ -83,7 +83,7 @@ In the context of API Design Matters and what I've previously written here, I su
   to use a more secure security scheme, such as `oauth2` with
   `authorizationCode` flow, or `openIdConnect`, and define more specific
   scopes for the operations. (See more information in
-  [Understanding the Language of API Security]({{'/2023/11/06/understanding-the-language-of-api-security|relative_url}}) in API Design Matters.
+  [Understanding the Language of API Security]({{'/2023/11/06/understanding-the-language-of-api-security'|relative_url}}) in API Design Matters.
 * The Museum API also mixes operations meant for museum visitors and
   other operations meant for museum administration (such as creating special
   events). I think those different capabilities should be split into

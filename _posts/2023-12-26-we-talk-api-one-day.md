@@ -42,11 +42,11 @@ The word "language" gets thrown around a lot:
 
 To me, a language is a means of communicating ideas and concepts. There
 is intent behind a language&mdash;a reason for its existence. The author
-uses a language try to communicate an idea or concept with that
+uses a language to communicate an idea or concept with that
 language, so that a program or a person can understand and process it as
 intended, with the fewest errors in interpretation.
 
-There are myriad ways we measure the quality and value of languages:
+There are myriad ways we subjectively measure the quality and value of languages:
 
 * How well does the language communicate the author's intent and meaning?
 * How well does communication in the language achieve the author's goals?
@@ -58,7 +58,7 @@ There are myriad ways we measure the quality and value of languages:
 * How large is the language?
 * How easy is it to learn or master?
 * How well-equipped is the language to evolving or growing over time to
-  ccommodate changes, such as accommodating new concepts?
+  accommodate changes, such as expressing new concepts?
 
 There are two classes of languages I want to discuss. The first is our
 own human languages (I use English); the second is technical languages,
@@ -82,9 +82,10 @@ as an [initialism](https://simple.wikipedia.org/wiki/Initialism) means
 Some people use "API" to refer to a single operation within a larger
 suite: for example, GitHub's
 _[List forks](https://docs.github.com/en/rest/repos/forks?apiVersion=2022-11-28#list-forks)_
-operation is "an API" to some. Others use "API" to refer to an entire API suite, such as ["The GitHub API"](https://docs.github.com/en/rest) or ["The Slack API"](https://api.slack.com/apis), as a collection of capabilities. I'm strongly in this latter camp.
+operation is "an API" to some. Others use "API" to refer to an entire API suite, such as ["The GitHub API"](https://docs.github.com/en/rest)
+or ["The Slack API"](https://api.slack.com/apis), as a _collection_ of capabilities. I'm strongly in this latter camp.
 
-Using the terminology of the OpenAPI specification, I refer to the
+Using the terminology of the OpenAPI specification, I refer to the unique
 combination of an HTTP method (like `POST`, `PUT`, `GET`...) and a resource path
 such as `/repos/{owner}/{repo}/forks` as an _operation_. In OpenAPI, one can
 assign an `operationId` to each operation, further cementing the
@@ -107,7 +108,7 @@ defines an operation named `"repos/create-fork"`:
 Thus, an API is a collection of related operations that enable a set or
 capabilities.
 
->an API is a collection of related operations that enable a set or capabilities
+> an API is a collection of related operations that enable a set or capabilities
 
 ## Endpoint
 
@@ -129,7 +130,7 @@ was the name of the first versions of the API definition specification
 (up until version 1.2), before the OpenAPI Initiative open-sourced the
 technology as the OpenAPI Specification as OAS 2.0 on 2015-12-31.
 "Swagger" is now a brand name for a set of tools and is owned and
-governed by Smartbear.
+governed by [SmartBear](https://smartbear.com/).
 
 > The OpenAPI Specification, formerly known as the Swagger
 > Specification, is the world's standard for defining RESTful
@@ -154,7 +155,9 @@ BEEN OPENAPI SINCE 20BLOODY16". Source unknown but there is
 
 I don't slap people when they use "Swagger" when they should use
 "OpenAPI". However, since the term "Swagger" is often misused, it does
-bear correcting when it is misused, at least in print. Otherwise , unchecked use of "Swagger" results in confusion, such as one open-source tool for creating/editing "API documentation" calling itself ["Swagger Editor"](https://docs.scalar.com/swagger-editor)... despite that name already used for the open source [`swagger-editor`](https://github.com/swagger-api/swagger-editor) tool, now supported by SmartBear.
+bear correcting when it is misused, at least in print. Otherwise , unchecked use of "Swagger" results in confusion, 
+such as one open-source tool for creating/editing "API documentation" calling itself ["Swagger Editor"](https://docs.scalar.com/swagger-editor)... 
+despite that name already used for the open source [`swagger-editor`](https://github.com/swagger-api/swagger-editor) tool, now supported by SmartBear.
 
 Arnaud Lauret (The API Handyman and author of the excellent
 [The Design of REST APIs](https://www.amazon.com/Design-Web-APIs-Arnaud-Lauret/dp/1617295108))
@@ -168,15 +171,16 @@ habits for APIs early.
 
 REST is an acronym for Representational State Transfer, but what does
 that really mean? Coined by visionary Roy Fielding to describe the
-architecture of scalable web applications, "REST" has a decent
-definition on Wikipedia, so I won't try to improve on it, or even
-reproduce it here. Therefore the best and "most correct" definition of a
+architecture of scalable web applications, "REST" has a
+[decent definition on Wikipedia](https://en.wikipedia.org/wiki/REST), 
+so I won't try to improve on it, or even
+reproduce it here. Therefore, the best and "most correct" definition of a
 REST API (or RESTful API) is an API that adheres to the constraints of
 the REST architectural style.
 
 I interpret "REST API" or "RESTful API" more liberally than the above
 stricter view, because I think most people's understanding and mental
-model of "REST API" is also not as strict because I prefer community
+model of "REST API" is also not as strict ...andbecause I prefer community
 consensus over pedantry.
 
 > A RESTful API is a Web API which uses synchronous request/response
@@ -185,14 +189,13 @@ consensus over pedantry.
 > identifiers&mdash;as the addresses of the resources (the domain entities)&mdash;and
 > standard HTTP methods to invoke application actions on the resources.
 
-(I describe the common use of the HTTP methods&mdash;GET to request a
-representation of a resource or to list a collection of resources; POST
-to create new resources, PUT and PATCH to update resource, DELETE to
+(I describe the common use of the HTTP methods&mdash;`GET` to request a
+representation of a resource or to list a collection of resources; `POST`
+to create new resources, PUT and PATCH to update resource, `DELETE` to
 delete resources&mdash;in
-[Getting Creative with OpenAPI]({{'/2023/08/27/getting-creative-with-openapi'
-| relative_url}}).)
+[Getting Creative with OpenAPI]({{'/2023/08/27/getting-creative-with-openapi'| relative_url}}).)
 
-REST is an architectural style, however, and HTTP (and an API's use of
+REST is an _architectural style_, however, and HTTP (and an API's use of
 the HTTP methods) is not required for an API to be a RESTful API.
 However, most folks think of OpenAPI when they think of RESTful APIs,
 and OpenAPI is tightly coupled to HTTP (because OpenAPI was designed to
@@ -204,16 +207,21 @@ I'm somewhat relaxed in classifying APIs: A RESTful API is an API
 designed with the REST architectural style as a guiding principle,
 compared to other API styles, such as
 [GraphQL](https://spec.graphql.org/) or
-pAsyncAPI](https://www.asyncapi.com/) or
+[AsyncAPI](https://www.asyncapi.com/) or
 [gRPC](https://grpc.io/).
 
 "REST-like" and "RESTish" are adjectives people apply to APIs that are
 similar in style to REST APIs but which may not adhere to all of the
 constraints of the REST architecture. OAS can also be used to describe
 REST-like APIs. Most commonly, "REST-like" APIs are those which do not
-implement the Hypermedia and code-on-demand constraints. But that does not mean such APIs are not useful - many are used every day to provide value, even if they are not "pure" REST APIs. However, by not addressing all the constraints of the REST uniform interface, such APIs typically sacrifice some of the benefits achieved by the REST architecture. That's OK&mdash;all software systems make some tradeoffs.
+implement the Hypermedia and code-on-demand constraints.
+But that does not mean such APIs are not useful - many are used every day to provide value, even if they are not "pure" REST APIs. 
+However, by not addressing all the constraints of the REST uniform interface, 
+such APIs typically sacrifice some of the benefits achieved by the REST architecture. 
+That's OK&mdash;all software systems make some tradeoffs.
 
-"RESTful" sometimes means an API which fully follows the constraints of the REST architecture. But fully REST-compliant APIs seem truly hard to find, and "RESTful" now often is a synonym for "REST-like".
+"RESTful" sometimes means an API which fully follows the constraints of the REST architecture.
+But fully REST-compliant APIs seem truly hard to find, and "RESTful" now often is a synonym for "REST-like".
 
 ## HATEOAS
 
@@ -248,20 +256,20 @@ which link to resources related to the universe:
         chains_url: /chains?universe=uni-489f34dhj37sghj
 ```
 
-(A future article in _API Design Matters_ will discuss HATEOAS in more detail.)
+(A future article in _API Design Matters_ will discuss HATEOAS in more detail.[<sup>1</sup>](#1))
 
 ## API First, API Design First, Code First API
 
-These terms are also mentioned quite frequently when discussing APIs. These terms refer to the development methodology and process that API producers use to deliver APIs. _API Design First_ starts with designing the API first, then developing the code to implement that API. OAS is most useful for API Design First because it allows one to use additional tools to automate much of the development process, such as generating API documentation and generating software development kits (SDKs) for the consumers, generating mock servers that a front-end team can use to develop client applications before an API has been implemented, or even generating server code stubs and classes/interfaces for the implementation. This process also allows consumers to provide early feedback on whether the API design meets their needs.
+These terms are also mentioned quite frequently when discussing APIs. These terms refer to the development methodology and process that API producers use to deliver APIs. _API Design First_ starts with designing the API (the _interface_) first, then developing the code to implement that API. OAS is most useful for API Design First because it allows one to use additional tools to automate much of the remaining development process, such as generating API documentation and generating software development kits (SDKs) for the consumers, generating mock servers that a front-end team can use to develop client applications before an API has been implemented, or even generating server code stubs and classes/interfaces for the implementation. This process also allows consumers to provide early feedback on whether the API design meets their needs.
 
-_Code First_ involves developing the implementation first, then either authoring an OpenAPI document to match the implementation or perhaps using tools to generate an OpenPI document from the implementation source, perhaps by extracting information from annotations or tags in the source. Manually authoring the OpenAPI document is the most error prone.
+_Code First_ involves developing the implementation first, then either authoring an OpenAPI document to match the implementation or perhaps using tools to generate an OpenAPI document from the implementation source, perhaps by extracting information from annotations or tags in the source. Manually authoring the OpenAPI document after the API service has been implemented is the most error prone.
 
 As I've written before (see
 [API Design First is not API Design First]({{'/2023/02/15/api-design-first-is-not-api-design-first'
 | relative_url}})), the general term "API First" or "API Design First"
 is misleading because other tasks (such as domain analysis and SMART API
 requirements) must come _before_ API design. Starting with API Design
-First for Code First API risks implementing an API that does not deliver
+First, without _first_ agreeing on the API's intent/purpose, risks implementing an API that does not deliver
 the necessary features.
 
 ## The Language of Talking About OpenAPI
@@ -286,6 +294,8 @@ I do not use this term, as I think "description" is too ambiguous. There are man
 > The OpenAPI Specification (OAS) defines a standard, programming language-agnostic interface description for HTTP APIs, []
 >
 > &mdash; [https://spec.openapis.org/oas/v3.1.0](https://spec.openapis.org/oas/v3.1.0)
+
+but at least the constrain "description" to a specific, narrow dimension to avoid ambiguity.
 
 ## Definition
 
@@ -324,9 +334,9 @@ as an "API Specification" or an API's "OpenAPI specification" or for short, an "
 
 See this [LinkedIn post](https://www.linkedin.com/posts/sagar-batchu-981b3738_just-finished-up-the-recording-of-my-talk-activity-7137500630054563841-NaSf?utm_source=share&utm_medium=member_desktop) ([edits] and emphasis mine):
 
-[a] company's API spec becomes the source of truth for more than just documentation. [It is] now the primary means of defining the shape of your SDK, the definition for your #chatgpt plugin and much more.
-[...]
-[you] can get a great SDK from your OpenAPI spec
+> [a] company's API spec becomes the source of truth for more than just documentation. [It is] now the primary means of defining the shape of your SDK, the definition for your #chatgpt plugin and much more.
+> [...]
+> [you] can get a great SDK from your OpenAPI spec
 
 I do ___not___ use "specification" or "spec" when talking about API
 definitions written using the OpenAPI Specification. Instead, I
@@ -339,14 +349,15 @@ such as the [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) (
 At a low level, a language consists of a vocabulary and grammar. The vocabulary is the symbols, tokens, or keywords from which the language is constructed, and the grammar is the rules by which you compose those tokens into language constructs. The tokens by themselves do not convey much meaning, but the constructs built from those tokens are what capture and express the ideas of the language's domain.
 
 OpenAPI is expressed in JSON or YAML. OpenAPI's syntax has some
-boilerplate tokens due to that foundational JSON syntax, such as `{` `:`
-`}` `[` `,` `]` , `true`, `false`, `null`, and JSON number and string literals. On top of that JSON substrate, OpenAPI defines keywords that define the structure and syntax of the language:
+boilerplate tokens due to that foundational JSON syntax, such as
+`{` `:` `}` `[` `,` `]` , `true`, `false`, `null`, 
+and JSON number and string literals. On top of that JSON substrate, OpenAPI defines keywords that define the structure and syntax of the language:
 
 * `openapi`
 * `info`
 * `servers`
 * `paths`
-* `put`, `post`, `get`, `delete`, `patch`, `options`, `head`, `trace`
+* `put`, `post`, `get`, `delete`, `patch`, `head`, `options`, `trace`, `query`
 * `webhooks`
 * `requestBody`
 * `components`
@@ -378,7 +389,9 @@ and so on.
 * `unevaluatedProperties`
 etc.
 
-To be fluent in the [Language of APIs]({{'/the-language-of-api-design' | relative_url}}), one must know what all these keywords mean, and more importantly, how to interpret the language constructs that these keywords introduce. These are not huge languages, and luckily humans excel at learning languages.
+To be fluent in the [Language of APIs]({{'/the-language-of-api-design' | relative_url}}), 
+one must know what all these keywords mean, and more importantly, how to interpret the language constructs that these keywords introduce. 
+These are not huge languages, and luckily humans excel at learning languages.
 
 <hr>
 
@@ -386,5 +399,9 @@ I hope this presentation of the Ubiquitous Language of Web APIs will
 help us all communicate clearly and effectively when we talk about APIs.
 
 {% include discuss.md %}
+
+<hr>
+
+1. <a id='1'>See [See the 2025 post, [Wherefore HATEOAS]({{'/2025/01/23/Wherefore-HATEOAS'|relative_url}})][↑](#ref-1)</a>
 
 {% include orig.md %}

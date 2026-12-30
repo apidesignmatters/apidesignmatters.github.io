@@ -20,12 +20,19 @@ in a broader context, with the consumer and Developer Experience in
 mind.
 
 A good (or great) Developer Experience (DX) is an important aspect of
-API design, and this substack will often discuss the interplay of API
+API design, and _API Design Matters_ will often discuss the interplay of API
 design and DX: how and why API Design matters to DX.
 
 ## About me
 
-I'm David Biesack. Until April 2026, I was _Chief API Officer_ at [Apiture](https://www.apiture.com).
+I'm David Biesack. 
+I serve as Principal Technologist, Standards & Delivery
+at [Financial Data Exchange](https://financialdataexchange.org),
+where I support FDX members evolve the FDX API for Open Banking
+in the US and Canada.
+
+Prior to my work at FDX, 
+I created and held the role of _Chief API Officer_ at [Apiture](https://www.apiture.com).
 Apiture is a Software-as-as-Service provider of digital banking to
 hundreds of financial institutions across the US. There, I was
 responsible for API architecture and design and Apiture's Developer
